@@ -1,0 +1,14 @@
+{
+  "work": {
+    "name": "work",
+    "directory": "clean-work",
+    "port": 9234,
+    "mcp": "browser_work"
+  },
+  "test": {
+    "name": "test",
+    "directory": "clean-test",
+    "port": 9235,
+    "mcp": "browser_test"
+  }
+}
