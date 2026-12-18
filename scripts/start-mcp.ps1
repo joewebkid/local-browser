@@ -1,16 +1,15 @@
-param(
-    [Parameter(Mandatory = $true)]
-    [ValidateSet('work', 'test')]
-    [string]$Profile
-)
-$ErrorActionPreference = 'Stop'
-# Codex starts MCP servers for chats and discovery. Never open Chrome here.
-# Launch it explicitly through start-browser.ps1 only for a browser task.
-$skillRoot = Split-Path -Parent $PSScriptRoot
-$codexRoot = Split-Path -Parent (Split-Path -Parent $skillRoot)
-$profiles = Get-Content -LiteralPath (Join-Path $skillRoot 'profiles.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$port = $profiles.$Profile.port
-$cli = Join-Path $codexRoot 'tools\browser-mcp\node_modules\@playwright\mcp\cli.js'
-$artifacts = Join-Path $codexRoot ('tools\browser-mcp\artifacts\' + $Profile)
-& node $cli --cdp-endpoint "http://127.0.0.1:$port" --output-dir $artifacts
-exit $LASTEXITCODE
+param([Parameter(Mandatory)][string]$Profile)
+. (Join-Path $PSScriptRoot 'common.ps1')
+$p = Read-BrowserProfile $Profile
+# Only MCP protocol messages may go to stdout. Chrome starts on first browser use.
+$node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
+$npm = Join-Path (Split-Path $node) 'node_modules\npm\bin\npx-cli.js'
+if (!(Test-Path -LiteralPath $npm)) { throw 'Use a Node.js installation with bundled npm and npx.' }
+$flags = @('--browser','chrome','--user-data-dir',$p.Directory,'--output-dir',$p.Output)
+if ($p.Mode -eq 'headless') { $flags += '--headless' }
+Push-Location -LiteralPath $store
+try {
+    & $node $npm --yes '@playwright/mcp@0.0.88' @flags
+    $result = $LASTEXITCODE
+} finally { Pop-Location }
+exit $result
