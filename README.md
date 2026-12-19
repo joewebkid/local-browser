@@ -4,6 +4,17 @@
 
 Use separate Chrome profiles for different projects in Codex. Create as many as you need. Each ID has its own browser data, output folder and Playwright MCP server. Profiles persist between sessions. Available memory and disk space limit how many you can run at once.
 
+## Shared installer
+
+[Choose one installation method](https://github.com/joewebkid/codex-skills). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install local-browser --en
+npx github:joewebkid/codex-skills setup local-browser work --en
+```
+
+Windows, Chrome and PowerShell 7. Run `setup local-browser work` to register an isolated profile. Replace work with another ID for each account. Sign in manually. Run the following profile commands from ~/.codex/skills/local-browser when using the shared installer.
+
 ## Install on Windows
 
 Use PowerShell 7, Google Chrome, Git and Node.js with npm and npx. The registration shortcut also needs Codex CLI. Run the following in PowerShell 7.

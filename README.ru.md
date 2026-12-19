@@ -4,6 +4,17 @@
 
 Создавайте отдельные профили Chrome для разных проектов в Codex. У каждого профиля свои данные браузера, папка результатов и сервер Playwright MCP. Настройки сохраняются между сеансами. Фиксированного лимита профилей нет. Количество одновременно работающих окон зависит от памяти и свободного места на диске.
 
+## Единый установщик
+
+[Выберите один способ установки](https://github.com/joewebkid/codex-skills/blob/main/README.ru.md). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install local-browser --ru
+npx github:joewebkid/codex-skills setup local-browser work --ru
+```
+
+Windows, Chrome и PowerShell 7. Команда `setup local-browser work` регистрирует отдельный профиль. Меняйте work для каждого аккаунта. Входите вручную. При единой установке команды управления профилями запускайте из ~/.codex/skills/local-browser.
+
 ## Установка в Windows
 
 Понадобятся PowerShell 7, Google Chrome, Git и Node.js с npm и npx. Для команды регистрации также нужен Codex CLI. Выполните в PowerShell 7:
